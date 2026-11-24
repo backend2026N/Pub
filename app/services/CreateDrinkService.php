@@ -3,6 +3,7 @@
 namespace App\services;
 
 use App\Models\Drink;
+use Illuminate\Support\Facades\Log;
 
 class CreateDrinkService {
 
@@ -18,22 +19,45 @@ class CreateDrinkService {
         $drink->type_id = $this->typeService->getId( $validated[ "type" ]);
         $drink->package_id = $this->packageService->getId( $validated[ "package" ]);
         
-        $drink->save();
+        //$drink->save();
+
+        Log::channel( "new_rekord" )->notice( "Adatfelvétel:", $drink->toArray() );
 
         return $drink;
     }
 
-    public function drinkAutomaticCreate( $validated ) {
+    public function update( Drink $drink, array $validated): Drink {
 
-       return Drink::create( [
+        $drink->name = $validated[ "name" ];
+        $drink->amount = $validated[ "amount" ];
+        $drink->price = $validated[ "price" ];
+        $drink->type_id = $this->typeService->getId( $validated[ "type" ]);
+        $drink->package_id = $this->packageService->getId( $validated[ "package" ]);
+        
+        //$drink->save();
 
-            "name" => "Ram",
-            "amount" => 20,
-            "price" => 250,
-            "type_id" => 7,
-            "package_id" => 5,
-       ]);
+        Log::channel( "rekord_update" )->notice( "Frissítés:", $drink->toArray() );
+        return $drink;
+    }
+
+    public function destroy( Drink $drink ) {
+
+        $success = $drink->delete();
+
+        return $success;
+    }
+
+    // public function drinkAutomaticCreate( $validated ) {
+
+    //    return Drink::create( [
+
+    //         "name" => "Ram",
+    //         "amount" => 20,
+    //         "price" => 250,
+    //         "type_id" => 7,
+    //         "package_id" => 5,
+    //    ]);
 
  
-    }
+    //}
 }

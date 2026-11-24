@@ -135,6 +135,35 @@ return [
             'path' => storage_path('logs/laravel.log'),
         ],
 
+        "new_rekord" => [
+            "driver" => "daily",
+            "name" => "NEW-REKORD",
+            "path" => storage_path( "logs/new-rekord.log" ),
+            "level" => "notice",
+            "days" => 7,
+            "formatter" => Monolog\Formatter\LineFormatter::class,
+            "formatter_with" => [
+                "format" => "[%datetime%] %channel%.%level_name%: %message% \n %context%, %extra% \n",
+                "dateFormat" => "Y-m-d H:i:s",
+                "allowLineLineBreaks" => true,
+                "ignoreEmptyContextAndExtra" => true,
+            ],
+        ],
+
+        "rekord_update" => [
+            "driver" => "daily",
+            "name" => "REKORD-UPDATE",
+            "path" => storage_path( "logs/rekord-update.log" ),
+            "level" => "notice",
+            "days" => 7,
+            "formatter" => Monolog\Formatter\LineFormatter::class,
+            "formatter_with" => [
+                "format" => "[%datetime%] %channel%.%level_name%: %message% \n %context% %extra% \n",
+                "dateFormat" => "Y-m-d H:i:s",
+                "allowInLineLineBreaks" => true,
+                "ignoreEmptyContextAndExtra" => true,
+            ],
+        ],
     ],
 
 ];

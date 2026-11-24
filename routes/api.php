@@ -10,6 +10,8 @@ use App\Http\Controllers\api\TypeController;
 Route::get( "/drinks", [ DrinkController::class, "getDrinks" ]);
 Route::get( "/drinks/{drink}", [ DrinkController::class, "getDrink" ]);
 Route::post( "/drinks", [ DrinkController::class, "createDrink" ]);
+Route::put( "/drinks/{drink}", [ DrinkController::class, "updateDrink" ]);
+Route::delete( "/drinks/{drink}", [ DrinkController::class, "deleteDrink" ]);
 
 // Kiszerelések
 Route::get( "/packages", [ PackageController::class, "getPackages" ]);
