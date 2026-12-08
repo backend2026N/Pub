@@ -44,7 +44,7 @@ class DrinkController extends Controller {
 
         $drink = $this->createService->update( $drink, $validated );
 
-        return $this->sendResponse( $drink->name, "Ital sikeresen frissítve", 201 );
+        return $this->sendResponse( $drink->name, "Ital sikeresen frissítve" );
     }
 
     public function deleteDrink( Drink $drink ) {
